@@ -247,31 +247,34 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const items = [
         {
-            label: "About",
+            label: "Explore",
             bgColor: "#0D0716",
             textColor: "#fff",
             links: [
-                { label: "Community", ariaLabel: "About Community" },
-                { label: "News", ariaLabel: "About News" }
+                { label: "Albums", href: "#recent-albums", ariaLabel: "Browse Albums" },
+                { label: "Artists", href: "#artists", ariaLabel: "Browse Artists" },
+                { label: "Genres", href: "#genres-section", ariaLabel: "Browse Genres" },
+                { label: "Charts", href: "#charts", ariaLabel: "View Charts" }
             ]
         },
         {
-            label: "Projects",
+            label: "Company",
             bgColor: "#170D27",
             textColor: "#fff",
             links: [
-                { label: "Best Albums", ariaLabel: "Best Albums Projects" },
-                { label: "Genres", ariaLabel: "Projects Genres" }
+                { label: "About Us", href: "#", ariaLabel: "About Dropify" },
+                { label: "Contact", href: "mailto:contact@dropify.com", ariaLabel: "Contact Us" },
+                { label: "News", href: "#news", ariaLabel: "Music News" }
             ]
         },
         {
-            label: "Contact",
+            label: "Connect",
             bgColor: "#271E37",
             textColor: "#fff",
             links: [
-                { label: "Email", ariaLabel: "Email us" },
-                { label: "Twitter", ariaLabel: "Twitter" },
-                { label: "LinkedIn", ariaLabel: "LinkedIn" }
+                { label: "Facebook", href: "https://www.facebook.com/dropify", ariaLabel: "Facebook Page" },
+                { label: "Instagram", href: "https://www.instagram.com/dropify", ariaLabel: "Instagram Profile" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/company/dropify", ariaLabel: "LinkedIn Company" }
             ]
         }
     ];
@@ -974,6 +977,4 @@ document.addEventListener('keydown', (e) => {
             playBtn.click();
         }
     }
-
 });
-
