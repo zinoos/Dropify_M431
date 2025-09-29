@@ -598,7 +598,7 @@ function setupMusicPlayer() {
     
     
     const audio = new Audio();
-    audio.src = '.vscode/music/night.mp3'; 
+    audio.src = 'music/night.mp3'; 
     audio.preload = 'metadata';
     
     let isPlaying = false;
@@ -974,4 +974,5 @@ document.addEventListener('keydown', (e) => {
             playBtn.click();
         }
     }
+
 });
