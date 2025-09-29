@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travis Scott - Artist Profile | Dropify</title>
+    
+    <!-- External Resources -->
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-surface-light: #252525;
+            --color-accent: #5b42f3;
+            --color-text: #ffffff;
+            --color-text-secondary: #b3b3b3;
+            --color-text-muted: #666666;
+            --color-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .basic-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--color-text);
+        }
+
+        .nav-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #af40ff, #5b42f3);
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-text);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            margin-top: 80px;
+            background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
+        }
+
+        .artist-header {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .artist-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 2px solid var(--color-border);
+        }
+
+        .artist-name {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+            letter-spacing: -2px;
+        }
+
+        .artist-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--color-text-secondary);
+            padding: 0.5rem 1rem;
+            background: var(--color-surface);
+            border-radius: 100px;
+            border: 1px solid var(--color-border);
+        }
+
+        .meta-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--color-accent);
+        }
+
+        .artist-bio {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* Score Cards */
+        .scores-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .score-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin: 1rem 0;
+        }
+
+        .score-details {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-text);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--color-surface);
+            padding: 0.5rem;
+            border-radius: 100px;
+        }
+
+        .filter-tab {
+            background: transparent;
+            border: none;
+            color: var(--color-text-secondary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tab:hover {
+            background: var(--color-surface-light);
+        }
+
+        .filter-tab.active {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* Albums Grid */
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .album-card {
+            text-decoration: none;
+            color: var(--color-text);
+            display: block;
+        }
+
+        .album-cover-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: var(--color-surface);
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .album-card:hover .album-cover {
+            transform: scale(1.05);
+        }
+
+        .album-play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .album-card:hover .album-play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 20px solid var(--color-bg);
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 4px;
+        }
+
+        .album-year-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .album-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .album-scores {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .album-score {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .score-badge {
+            background: var(--color-accent);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .score-label-small {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .artist-header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .artist-image {
+                margin: 0 auto;
+            }
+
+            .artist-name {
+                font-size: 2.5rem;
+            }
+
+            .artist-meta {
+                justify-content: center;
+            }
+
+            .scores-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .albums-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="basic-header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Dropify" class="nav-logo">
+                <span class="nav-title">Dropify</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">← Back</a>
+                <a href="#albums" class="nav-link">Albums</a>
+                <a href="#stats" class="nav-link">Stats</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="artist-header">
+                <div>
+                    <img src="img/travis.png" alt="Travis Scott" class="artist-image">
+                </div>
+                
+                <div class="artist-info">
+                    <h1 class="artist-name">Travis Scott</h1>
+                    <div class="artist-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span>15 Albums</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/>
+                            </svg>
+                            <span>670k Followers</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>62M Monthly</span>
+                        </div>
+                    </div>
+                    <p class="artist-bio">
+                        Travis Scott, born Jacques Webster II on April 30, 1991, is an American rapper, singer, songwriter, and record producer. Known for his innovative sound and energetic performances, he has become one of the most influential figures in contemporary hip-hop. Scott's music often features themes of fame, love, and the struggles of modern life, and he has collaborated with numerous high-profile artists throughout his career.
+                    </p>
+                    
+                    <div class="scores-container">
+                        <div class="score-card">
+                            <div class="score-label">Critic Score</div>
+                            <div class="score-value">69</div>
+                            <div class="score-details">66 Reviews</div>
+                        </div>
+                        
+                        <div class="score-card">
+                            <div class="score-label">User Score</div>
+                            <div class="score-value">79</div>
+                            <div class="score-details">76.7K Ratings</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value">41</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💿</div>
+                <div class="stat-value">4</div>
+                <div class="stat-label">Studio Albums</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎵</div>
+                <div class="stat-value">216</div>
+                <div class="stat-label">Total Tracks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-value">#24</div>
+                <div class="stat-label">Global Ranking</div>
+            </div>
+        </div>
+
+        <!-- Albums Section -->
+        <section class="albums-section" id="albums">
+            <div class="section-header">
+                <h2 class="section-title">Discography</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active">All</button>
+                    <button class="filter-tab">Studio Albums</button>
+                    <button class="filter-tab">Mixtapes</button>
+                    <button class="filter-tab">Singles</button>
+                </div>
+            </div>
+
+            <div class="albums-grid">
+                <a href="#" class="album-card">
+                    <div class="album-cover-container" onclick="window.open('https://open.spotify.com/album/18NOKLkZETa4sWwLMIm0UZ')">
+                        <img src="img/travisalbum1.png" alt="Utopia" class="album-cover">
+                        <div class="album-year-badge">2023</div>
+                        <div class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                    </div>
+                    <div class="album-info">
+                        <div class="album-title">UTOPIA</div>
+                        <div class="album-scores">
+                            <div class="album-score">
+                                <span class="score-badge">69</span>
+                                <span class="score-label-small">Critics</span>
+                            </div>
+                            <div class="album-score">
+                                <span class="score-badge">78</span>
+                                <span class="score-label-small">Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="album-card">
+                    <div class="album-cover-container" onclick="window.open('https://open.spotify.com/album/41GuZcammIkupMPKH2OJ6I')">
+                        <img src="img/travisalbum2.png" alt="ASTROWORLD" class="album-cover">
+                        <div class="album-year-badge">2018</div>
+                        <div class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                    </div>
+                    <div class="album-info">
+                        <div class="album-title">ASTROWORLD</div>
+                        <div class="album-scores">
+                            <div class="album-score">
+                                <span class="score-badge">82</span>
+                                <span class="score-label-small">Critics</span>
+                            </div>
+                            <div class="album-score">
+                                <span class="score-badge">81</span>
+                                <span class="score-label-small">Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="album-card">
+                    <div class="album-cover-container" onclick="window.open('https://open.spotify.com/album/4yP0hdKOZPNshxUOjY0cZj')">
+                        <img src="img/travisalbum3.png" alt="Birds in the Trap Sing McKnight" class="album-cover">
+                        <div class="album-year-badge">2016</div>
+                        <div class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                    </div>
+                    <div class="album-info">
+                        <div class="album-title">Birds in the Trap Sing McKnight</div>
+                        <div class="album-scores">
+                            <div class="album-score">
+                                <span class="score-badge">59</span>
+                                <span class="score-label-small">Critics</span>
+                            </div>
+                            <div class="album-score">
+                                <span class="score-badge">67</span>
+                                <span class="score-label-small">Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="album-card">
+                    <div class="album-cover-container" onclick="window.open('https://open.spotify.com/album/4PWBTB6NYSKQwfo79I3prg')">
+                        <img src="img/travis.png" alt="Rodeo" class="album-cover">
+                        <div class="album-year-badge">2015</div>
+                        <div class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                    </div>
+                    <div class="album-info">
+                        <div class="album-title">Rodeo</div>
+                        <div class="album-scores">
+                            <div class="album-score">
+                                <span class="score-badge">62</span>
+                                <span class="score-label-small">Critics</span>
+                            </div>
+                            <div class="album-score">
+                                <span class="score-badge">87</span>
+                                <span class="score-label-small">Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                     
+            </div>
+        </section>
+    </div>
+
+    <!-- Simple Scripts -->
+    <script>
+        // Filter tabs functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 100;
+                        const elementPosition = targetElement.offsetTop;
+                        const offsetPosition = elementPosition - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
